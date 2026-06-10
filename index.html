@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hexiler</title>
+  <link rel="stylesheet" href="styles.css?v=20260610c">
+  <script src="src/game.js?v=20260610f" defer></script>
+</head>
+
+<body>
+  <main class="app">
+    <section class="play-area" aria-labelledby="title">
+      <button id="restart-button" class="corner-button restart-button" type="button" title="Restart" aria-label="Restart puzzle">↺</button>
+      <button id="new-button" class="corner-button new-button" type="button" title="New" aria-label="New puzzle">+</button>
+      <button id="info-button" class="info-button" type="button" title="How to play" aria-label="How to play"
+        aria-expanded="false" aria-controls="info-panel">i</button>
+
+      <aside id="info-panel" class="info-panel" hidden>
+        <h2>How to play</h2>
+        <ul>
+          <li>Cover the numbered hexes with four connected pieces.</li>
+          <li>Pieces use four or five edge-connected hexes.</li>
+          <li>The pale positions are holes and are not used.</li>
+          <li>Click or drag hexes to make a piece; press Enter to accept four-hex pieces.</li>
+          <li>For rules with endpoints, the piece must have a path through all its hexes, stepping tile-to-tile through edges, that satisfies the rule.</li>
+          <li>Press M to change rule, or use the rule button.</li>
+          <li><em>Cheat</em> backs up to a solvable state if needed; otherwise it adds one solution piece.</li>
+          <li>Tap a completed piece, then tap its x to remove it.</li>
+        </ul>
+      </aside>
+
+      <header class="title-block">
+        <h1 id="title">Hexiler</h1>
+        <div class="toolbar" aria-label="Puzzle controls">
+          <button id="rule-button" class="rule-button" type="button">Final total</button>
+          <button id="reveal-button" class="tool-button" type="button">Cheat</button>
+        </div>
+        <p id="status" class="status" aria-live="polite">Loading...</p>
+      </header>
+
+      <svg id="board" class="board" viewBox="0 0 620 500" role="grid" aria-label="Hexiler board"></svg>
+
+      <section class="selection-panel" aria-label="Completed pieces">
+        <div id="selection-lines" class="selection-lines"></div>
+      </section>
+    </section>
+  </main>
+</body>
+
+</html>
